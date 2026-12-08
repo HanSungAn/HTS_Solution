@@ -1,0 +1,88 @@
+#pragma code_page(65001)
+#include "resource.h"
+#include "afxres.h"
+
+LANGUAGE LANG_KOREAN, SUBLANG_DEFAULT
+
+IDR_MAINFRAME MENU
+BEGIN
+    POPUP "파일(&F)"
+    BEGIN
+        MENUITEM "계좌 초기화(&R)",             ID_SIM_RESET_ACCOUNT
+        MENUITEM SEPARATOR
+        MENUITEM "종료(&X)",                    ID_APP_EXIT
+    END
+    POPUP "시세/시뮬레이션(&M)"
+    BEGIN
+        MENUITEM "실시간 시세 일시정지/재개(&P)", ID_SIM_TOGGLE
+        MENUITEM "시세 속도: 보통 (0.5초)(&N)",   ID_SIM_SPEED_NORMAL
+        MENUITEM "시세 속도: 빠르게 (0.2초)(&F)", ID_SIM_SPEED_FAST
+    END
+    POPUP "주문(&O)"
+    BEGIN
+        MENUITEM "현재가 매수창 포커스(&B)",      ID_ORDER_QUICK_BUY
+        MENUITEM "현재가 매도창 포커스(&S)",      ID_ORDER_QUICK_SELL
+    END
+    POPUP "화면(&V)"
+    BEGIN
+        MENUITEM "관심종목 창(&W)",             ID_VIEW_WATCHLIST
+        MENUITEM "주식주문 창(&O)",             ID_VIEW_ORDERENTRY
+        MENUITEM "계좌/잔고 창(&A)",            ID_VIEW_ACCOUNT
+        MENUITEM SEPARATOR
+        MENUITEM "상태 표시줄(&S)",             ID_VIEW_STATUS_BAR
+    END
+    POPUP "도움말(&H)"
+    BEGIN
+        MENUITEM "HTS 정보(&A)...",             ID_HELP_ABOUT_HTS
+    END
+END
+
+IDR_MAINFRAME ACCELERATORS
+BEGIN
+    "B",            ID_ORDER_QUICK_BUY,     VIRTKEY, CONTROL, NOINVERT
+    "S",            ID_ORDER_QUICK_SELL,    VIRTKEY, CONTROL, NOINVERT
+    "P",            ID_SIM_TOGGLE,          VIRTKEY, CONTROL, NOINVERT
+END
+
+STRINGTABLE
+BEGIN
+    IDR_MAINFRAME                   "Antigravity 증권 HTS Pro (Home Trade System)"
+    IDS_APP_TITLE                   "Antigravity 증권 HTS Pro"
+    ID_INDICATOR_MARKET_STATUS      "장중 (모의투자)"
+    ID_INDICATOR_KOSPI              "KOSPI 2,650.00 (+0.00%)"
+    ID_INDICATOR_KOSDAQ             "KOSDAQ 845.00 (+0.00%)"
+    ID_INDICATOR_CASH               "주문가능: 100,000,000원"
+    ID_INDICATOR_TIME               "00:00:00"
+END
+
+VS_VERSION_INFO VERSIONINFO
+ FILEVERSION 1,0,0,1
+ PRODUCTVERSION 1,0,0,1
+ FILEFLAGSMASK 0x3fL
+#ifdef _DEBUG
+ FILEFLAGS 0x1L
+#else
+ FILEFLAGS 0x0L
+#endif
+ FILEOS 0x40004L
+ FILETYPE 0x1L
+ FILESUBTYPE 0x0L
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "041204b0"
+        BEGIN
+            VALUE "CompanyName", "Antigravity Securities"
+            VALUE "FileDescription", "MFC 증권 Home Trade System (HTS)"
+            VALUE "FileVersion", "1.0.0.1"
+            VALUE "InternalName", "HTS.exe"
+            VALUE "OriginalFilename", "HTS.exe"
+            VALUE "ProductName", "Antigravity 증권 HTS Pro"
+            VALUE "ProductVersion", "1.0.0.1"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x412, 1200
+    END
+END
